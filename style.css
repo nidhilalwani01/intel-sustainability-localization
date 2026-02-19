@@ -65,6 +65,35 @@ body {
 	line-height: 1.6;
 }
 
+/* Skip to Main Content Link */
+.skip-link {
+	position: absolute;
+	top: -40px;
+	left: 0;
+	background: var(--intel-blue-900);
+	color: white;
+	padding: 8px 16px;
+	text-decoration: none;
+	z-index: 100;
+	border-radius: 0 0 4px 0;
+}
+
+.skip-link:focus {
+	top: 0;
+	outline: 3px solid var(--intel-blue-500);
+	outline-offset: 2px;
+}
+
+/* Improve contrast for text-muted to meet WCAG AA standards */
+.text-muted {
+	color: var(--ink-700) !important;
+}
+
+/* Ensure form helper text has sufficient contrast */
+.form-text {
+	color: var(--ink-700) !important;
+}
+
 img {
 	max-width: 100%;
 	display: block;
@@ -108,7 +137,7 @@ img {
 	margin: 0 auto;
 	max-width: 700px;
 	font-size: 1.15rem;
-	color: #e9f2ff;
+	color: #ffffff;
 	line-height: 1.8;
 	font-weight: 400;
 	letter-spacing: 0.3px;
@@ -319,7 +348,7 @@ img {
 .hint {
 	text-align: center;
 	margin: 0 0 var(--space-8);
-	color: var(--ink-500);
+	color: var(--ink-900);
 	font-size: 0.95rem;
 }
 
@@ -479,4 +508,166 @@ img {
 	.card__details {
 		transition: none;
 	}
+}
+
+/* -----------------------------
+	 Footer
+	 ----------------------------- */
+.footer__nav a {
+	transition: opacity var(--speed-fast) var(--ease-smooth);
+}
+
+.footer__nav a:hover,
+.footer__nav a:focus {
+	opacity: 0.8;
+	text-decoration: underline;
+	outline: none;
+}
+
+.footer__nav a:focus {
+	outline: 2px solid rgba(255, 255, 255, 0.5);
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+/* Ensure form placeholder text has sufficient contrast */
+input::placeholder,
+textarea::placeholder {
+	color: #666666 !important;
+	opacity: 1;
+}
+
+/* For older browsers */
+input::-webkit-input-placeholder,
+textarea::-webkit-input-placeholder {
+	color: #666666 !important;
+	opacity: 1;
+}
+
+/* ============================= 
+   Focus States for Accessibility
+   ============================= */
+
+/* Buttons */
+.btn:focus,
+.btn:focus-visible {
+	outline: 3px solid var(--intel-blue-500);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 4px rgba(26, 126, 216, 0.25);
+}
+
+/* Links */
+a:focus,
+a:focus-visible {
+	outline: 3px solid var(--intel-blue-500);
+	outline-offset: 2px;
+}
+
+/* Form Inputs */
+.form-control:focus,
+.form-check-input:focus {
+	border-color: var(--intel-blue-500);
+	box-shadow: 0 0 0 0.2rem rgba(26, 126, 216, 0.25);
+	outline: 2px solid var(--intel-blue-500);
+	outline-offset: 2px;
+}
+
+/* Labels - make click area obvious on focus */
+.form-label:focus-within {
+	color: var(--intel-blue-500);
+}
+
+/* ============================= 
+   Accordion Customization
+   ============================= */
+.accordion {
+	border: 1px solid var(--card-border);
+	border-radius: var(--card-radius);
+	overflow: hidden;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.accordion-item {
+	border-bottom: 1px solid var(--card-border);
+	background: var(--card-bg);
+}
+
+.accordion-item:last-child {
+	border-bottom: none;
+}
+
+.accordion-button {
+	padding: var(--space-5) var(--space-5);
+	font-weight: 600;
+	color: var(--ink-900);
+	background-color: var(--card-bg);
+	border: none;
+	font-size: 1.05rem;
+	transition: background-color var(--speed-med) var(--ease-smooth),
+		color var(--speed-med) var(--ease-smooth);
+}
+
+.accordion-button:hover {
+	background-color: #f0f7ff;
+	color: var(--intel-blue-700);
+}
+
+.accordion-button:focus {
+	box-shadow: inset 0 0 0 3px rgba(26, 126, 216, 0.25);
+	border-color: var(--intel-blue-500);
+	outline: 2px solid var(--intel-blue-500);
+	outline-offset: -2px;
+}
+
+.accordion-button:not(.collapsed) {
+	background-color: #f0f7ff;
+	color: var(--intel-blue-700);
+	box-shadow: inset 0 -1px 0 var(--card-border);
+}
+
+.accordion-body {
+	padding: var(--space-5);
+	color: var(--ink-700);
+	line-height: 1.8;
+	font-size: 1rem;
+}
+
+/* ============================= 
+   Content Cards (3-Column Section)
+   ============================= */
+.content-card {
+	background: var(--card-bg);
+	border: 1px solid var(--card-border);
+	border-radius: var(--card-radius);
+	padding: var(--space-5);
+	height: 100%;
+	box-shadow: var(--card-shadow);
+	transition: box-shadow var(--speed-med) var(--ease-smooth),
+		border-color var(--speed-med) var(--ease-smooth),
+		transform var(--speed-med) var(--ease-smooth);
+	display: flex;
+	flex-direction: column;
+}
+
+.content-card:hover,
+.content-card:focus-within {
+	box-shadow: var(--card-shadow-hover);
+	border-color: var(--intel-blue-500);
+	transform: translateY(-2px);
+}
+
+.content-card h2 {
+	margin: 0 0 var(--space-4) 0;
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: var(--ink-900);
+	font-family: "Montserrat", sans-serif;
+}
+
+.content-card p {
+	flex-grow: 1;
+	margin: 0 0 var(--space-3) 0;
+	color: var(--ink-700);
+	line-height: 1.7;
+	font-size: 0.95rem;
 }
